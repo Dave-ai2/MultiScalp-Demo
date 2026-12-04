@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>MultiScalp Simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { background:#101820; color:white; font-family:Arial; padding:20px; }
+    .card { background:#1d2b36; padding:15px; border-radius:12px; margin:12px 0; }
+    h1 { color:#50d890; }
+    button { padding:12px; border:0; border-radius:8px; background:#50d890; }
+  </style>
+</head>
+<body>
+  <h1>MultiScalp Simulator</h1>
+  <div class="card">
+    <h2>Virtual balance</h2>
+    <h1 id="balance">R1000.00</h1>
+  </div>
+  <div class="card">
+    <h2>Market status</h2>
+    <p id="status">Waiting for data</p>
+    <button onclick="runSim()">Run virtual test</button>
+  </div>
+  <div class="card">
+    <h2>Last result</h2>
+    <p id="result">No test yet</p>
+  </div>
+<script>
+let balance = 1000;
+
+function runSim() {
+  const change = (Math.random() * 20) - 10;
+  balance += change;
+
+  document.getElementById("balance").textContent = "R" + balance.toFixed(2);
+  document.getElementById("status").textContent = "Simulation completed";
+  document.getElementById("result").textContent =
+    (change >= 0 ? "Virtual profit: R" : "Virtual loss: R") + Math.abs(change).toFixed(2);
+}
+</script>
+</body>
+</html>
